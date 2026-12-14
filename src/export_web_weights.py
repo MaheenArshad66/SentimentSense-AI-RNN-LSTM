@@ -8,6 +8,7 @@ Keras probabilities on sample sentences; predictions are never hardcoded.
 
 from __future__ import annotations
 
+import base64
 import gzip
 import json
 import shutil
@@ -68,21 +69,25 @@ def main() -> None:
         "models": {kind: export_model(kind) for kind in ("simple_rnn", "lstm")},
     }
     # Gzip keeps the exact exported weights compact. The compressed payload is
-    # split into small chunks so every file can be uploaded to the serverless
-    # deployment reliably; _inference.js reassembles them before decompression.
+    # split into small base64 text chunks so it can be published through
+    # text-only repository routes; _inference.js decodes and reassembles them
+    # before decompression.
     compressed = gzip.compress(json.dumps(payload).encode("utf-8"), compresslevel=9, mtime=0)
     for old_chunk in WEB_DIR.glob("model_weights.part*"):
         old_chunk.unlink()
     chunk_size = 80_000
     for index in range(0, len(compressed), chunk_size):
         chunk = compressed[index : index + chunk_size]
-        (WEB_DIR / f"model_weights.part{index // chunk_size:02d}").write_bytes(chunk)
+        encoded = base64.b64encode(chunk).decode("ascii")
+        (WEB_DIR / f"model_weights.part{index // chunk_size:02d}.b64").write_text(encoded)
 
     assets = WEB_DIR / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(RESULTS_DIR / "evaluation_results.json", assets / "metrics.json")
     for plot in (RESULTS_DIR / "plots").glob("*.png"):
         shutil.copyfile(plot, assets / plot.name)
+        encoded_plot = base64.b64encode(plot.read_bytes()).decode("ascii")
+        (assets / f"{plot.name}.b64").write_text(encoded_plot)
     print(f"Exported web weights for vocabulary size {vocab_size}.")
 
 

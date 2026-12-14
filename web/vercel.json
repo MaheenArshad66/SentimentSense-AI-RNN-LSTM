@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"functions":{"api/predict.js":{"includeFiles":"model_weights.part*","maxDuration":30}},"headers":[{"headers":[{"key":"Cache-Control","value":"no-store"}],"source":"/api/(.*)"}]}
+{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"functions":{"api/asset.js":{"includeFiles":"assets/*.png.b64","maxDuration":30},"api/predict.js":{"includeFiles":"model_weights.part*.b64","maxDuration":30}},"headers":[{"headers":[{"key":"Cache-Control","value":"no-store"}],"source":"/api/(.*)"}]}

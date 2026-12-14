@@ -11,9 +11,9 @@ const webRoot = path.join(__dirname, "..");
 const compressedWeights = Buffer.concat(
   fs
     .readdirSync(webRoot)
-    .filter((name) => name.startsWith("model_weights.part"))
+    .filter((name) => name.startsWith("model_weights.part") && name.endsWith(".b64"))
     .sort()
-    .map((name) => fs.readFileSync(path.join(webRoot, name)))
+    .map((name) => Buffer.from(fs.readFileSync(path.join(webRoot, name), "utf-8"), "base64"))
 );
 const weights = JSON.parse(zlib.gunzipSync(compressedWeights).toString("utf-8"));
 
