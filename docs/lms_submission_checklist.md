@@ -20,7 +20,7 @@ Deadline: 15 December 2026
 
 ## Publishing checks before LMS submission
 - [x] Public GitHub repository verified: https://github.com/MaheenArshad66/SentimentSense-AI-RNN-LSTM
-- [ ] Vercel live demo verified: pending
+- [x] Vercel live demo verified: https://sentimentsense-ai-rnn-lstm-web-cnm9.vercel.app
 - [ ] Paste GitHub link into LMS
 - [ ] Paste live demo link into LMS
 - [ ] Upload report PDF to LMS

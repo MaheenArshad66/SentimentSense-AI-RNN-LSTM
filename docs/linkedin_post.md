@@ -13,7 +13,7 @@ The project includes dataset preparation, early stopping and checkpointing, conf
 Technologies: Python, TensorFlow/Keras, NumPy, Pandas, scikit-learn, Matplotlib, JavaScript, Vercel and GitHub.
 
 GitHub: https://github.com/MaheenArshad66/SentimentSense-AI-RNN-LSTM
-Live demo: [Add live Vercel demo link after deployment]
+Live demo: https://sentimentsense-ai-rnn-lstm-web-cnm9.vercel.app
 
 Thank you to my instructor [Tag instructor name] for the guidance and feedback.
 

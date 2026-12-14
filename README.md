@@ -10,6 +10,7 @@ test set. No pretrained language model was used as a substitute.
 ## Project links
 
 - GitHub repository: https://github.com/MaheenArshad66/SentimentSense-AI-RNN-LSTM
+- Live demo: https://sentimentsense-ai-rnn-lstm-web-cnm9.vercel.app
 
 ## Measured test results
 
