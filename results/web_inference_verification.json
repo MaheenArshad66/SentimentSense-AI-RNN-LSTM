@@ -1,0 +1,12 @@
+{
+  "simple_rnn": {
+    "samples": 5,
+    "max_probability_difference": 2.366970062284146e-06,
+    "passed": true
+  },
+  "lstm": {
+    "samples": 5,
+    "max_probability_difference": 1.957248687789459e-06,
+    "passed": true
+  }
+}

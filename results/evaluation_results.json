@@ -1,0 +1,240 @@
+{
+  "simple_rnn": {
+    "display_name": "SimpleRNN",
+    "parameters": 196755,
+    "epochs_trained": 11,
+    "best_validation_accuracy": 0.46481481194496155,
+    "best_validation_loss": 1.0518412590026855,
+    "test_loss": 1.0701130628585815,
+    "metrics": {
+      "accuracy": 0.4888888888888889,
+      "macro_precision": 0.4902377151064323,
+      "macro_recall": 0.48888888888888893,
+      "macro_f1": 0.4894150841811833,
+      "weighted_precision": 0.4902377151064324,
+      "weighted_recall": 0.4888888888888889,
+      "weighted_f1": 0.4894150841811833,
+      "per_class": {
+        "negative": {
+          "precision": 0.521505376344086,
+          "recall": 0.5388888888888889,
+          "f1": 0.5300546448087432,
+          "support": 180
+        },
+        "neutral": {
+          "precision": 0.37362637362637363,
+          "recall": 0.37777777777777777,
+          "f1": 0.3756906077348066,
+          "support": 180
+        },
+        "positive": {
+          "precision": 0.5755813953488372,
+          "recall": 0.55,
+          "f1": 0.5625,
+          "support": 180
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        97,
+        60,
+        23
+      ],
+      [
+        62,
+        68,
+        50
+      ],
+      [
+        27,
+        54,
+        99
+      ]
+    ],
+    "weights_reload_max_probability_difference": 0.0
+  },
+  "lstm": {
+    "display_name": "LSTM",
+    "parameters": 210579,
+    "epochs_trained": 12,
+    "best_validation_accuracy": 0.5592592358589172,
+    "best_validation_loss": 0.997726321220398,
+    "test_loss": 1.2823975086212158,
+    "metrics": {
+      "accuracy": 0.55,
+      "macro_precision": 0.556140642303433,
+      "macro_recall": 0.5499999999999999,
+      "macro_f1": 0.5523002254853434,
+      "weighted_precision": 0.556140642303433,
+      "weighted_recall": 0.55,
+      "weighted_f1": 0.5523002254853435,
+      "per_class": {
+        "negative": {
+          "precision": 0.6071428571428571,
+          "recall": 0.5666666666666667,
+          "f1": 0.5862068965517241,
+          "support": 180
+        },
+        "neutral": {
+          "precision": 0.445,
+          "recall": 0.49444444444444446,
+          "f1": 0.46842105263157896,
+          "support": 180
+        },
+        "positive": {
+          "precision": 0.6162790697674418,
+          "recall": 0.5888888888888889,
+          "f1": 0.6022727272727273,
+          "support": 180
+        }
+      }
+    },
+    "confusion_matrix": [
+      [
+        102,
+        55,
+        23
+      ],
+      [
+        48,
+        89,
+        43
+      ],
+      [
+        18,
+        56,
+        106
+      ]
+    ],
+    "weights_reload_max_probability_difference": 0.0
+  },
+  "example_predictions": [
+    {
+      "text": "\"Let me remind you, DAILY TRUST..  MONGUNO: A NO-NONSENSE GENERAL TAKES ON BOKO HARAM",
+      "true_label": "negative",
+      "simple_rnn_prediction": "negative",
+      "simple_rnn_confidence_percent": 55.22,
+      "simple_rnn_correct": true,
+      "lstm_prediction": "neutral",
+      "lstm_confidence_percent": 71.89,
+      "lstm_correct": false
+    },
+    {
+      "text": "#CoppaItalia: OFFENSE!! Milan yellow card in the 4th minute for A. Bertolacci. #samac",
+      "true_label": "negative",
+      "simple_rnn_prediction": "positive",
+      "simple_rnn_confidence_percent": 40.78,
+      "simple_rnn_correct": false,
+      "lstm_prediction": "neutral",
+      "lstm_confidence_percent": 86.8,
+      "lstm_correct": false
+    },
+    {
+      "text": "Study: Michelle Obama's anti-obesity campaign may actually make people gain weight",
+      "true_label": "negative",
+      "simple_rnn_prediction": "positive",
+      "simple_rnn_confidence_percent": 56.9,
+      "simple_rnn_correct": false,
+      "lstm_prediction": "negative",
+      "lstm_confidence_percent": 93.75,
+      "lstm_correct": true
+    },
+    {
+      "text": "gonna be so sad when the Dallas story is full of Ed Sheeran's concert on Saturday",
+      "true_label": "negative",
+      "simple_rnn_prediction": "negative",
+      "simple_rnn_confidence_percent": 48.6,
+      "simple_rnn_correct": true,
+      "lstm_prediction": "negative",
+      "lstm_confidence_percent": 99.06,
+      "lstm_correct": true
+    },
+    {
+      "text": "Photo: Kirsten Dunst on her way to the Independent Spirit Awards\\u002c Feburary 25th",
+      "true_label": "neutral",
+      "simple_rnn_prediction": "negative",
+      "simple_rnn_confidence_percent": 61.84,
+      "simple_rnn_correct": false,
+      "lstm_prediction": "neutral",
+      "lstm_confidence_percent": 70.43,
+      "lstm_correct": true
+    },
+    {
+      "text": "Did anyone attend the Polish Festival in Ealing on Sunday and see the #UWL team there?",
+      "true_label": "neutral",
+      "simple_rnn_prediction": "positive",
+      "simple_rnn_confidence_percent": 65.3,
+      "simple_rnn_correct": false,
+      "lstm_prediction": "neutral",
+      "lstm_confidence_percent": 70.39,
+      "lstm_correct": true
+    },
+    {
+      "text": "Aaron Samuels in the house... Wearing pink and it ain't even Wednesday! #MeanGirls #DWTS",
+      "true_label": "neutral",
+      "simple_rnn_prediction": "neutral",
+      "simple_rnn_confidence_percent": 58.03,
+      "simple_rnn_correct": true,
+      "lstm_prediction": "negative",
+      "lstm_confidence_percent": 46.14,
+      "lstm_correct": false
+    },
+    {
+      "text": "Murray gives something else for ASU D to think about.... This may help Allen as well....",
+      "true_label": "neutral",
+      "simple_rnn_prediction": "neutral",
+      "simple_rnn_confidence_percent": 78.08,
+      "simple_rnn_correct": true,
+      "lstm_prediction": "negative",
+      "lstm_confidence_percent": 92.89,
+      "lstm_correct": false
+    },
+    {
+      "text": "glad i caught up on sweet home alabama yesterday finally bc it comes back on tonight!",
+      "true_label": "positive",
+      "simple_rnn_prediction": "positive",
+      "simple_rnn_confidence_percent": 38.92,
+      "simple_rnn_correct": true,
+      "lstm_prediction": "negative",
+      "lstm_confidence_percent": 90.75,
+      "lstm_correct": false
+    },
+    {
+      "text": "Sharknado's on!!! Then the 2nd one! Then #ohhellno #3 at 9. Shoulda left work early.",
+      "true_label": "positive",
+      "simple_rnn_prediction": "neutral",
+      "simple_rnn_confidence_percent": 52.12,
+      "simple_rnn_correct": false,
+      "lstm_prediction": "positive",
+      "lstm_confidence_percent": 62.11,
+      "lstm_correct": true
+    },
+    {
+      "text": "I love it! June 13th is officially Matt Cain Day in San Francisco! #SFGiants #BeatLA",
+      "true_label": "positive",
+      "simple_rnn_prediction": "positive",
+      "simple_rnn_confidence_percent": 94.59,
+      "simple_rnn_correct": true,
+      "lstm_prediction": "positive",
+      "lstm_confidence_percent": 98.19,
+      "lstm_correct": true
+    },
+    {
+      "text": "Dark times by the weekend and Ed Sheeran may be the best song I've heard in a while.",
+      "true_label": "positive",
+      "simple_rnn_prediction": "positive",
+      "simple_rnn_confidence_percent": 74.71,
+      "simple_rnn_correct": true,
+      "lstm_prediction": "positive",
+      "lstm_confidence_percent": 92.25,
+      "lstm_correct": true
+    }
+  ],
+  "test_examples": 540,
+  "label_names": [
+    "negative",
+    "neutral",
+    "positive"
+  ]
+}

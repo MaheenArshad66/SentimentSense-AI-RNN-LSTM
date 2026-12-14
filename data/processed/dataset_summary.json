@@ -1,0 +1,39 @@
+{
+  "source": "cardiffnlp/tweet_eval, sentiment configuration, official train split",
+  "source_url": "https://huggingface.co/datasets/cardiffnlp/tweet_eval",
+  "licence": "Creative Commons Attribution 3.0 Unported (sentiment subset)",
+  "source_rows_downloaded": 45615,
+  "conflicting_label_rows_removed": 14,
+  "duplicate_rows_removed": 47,
+  "synthetic_examples": 0,
+  "total_examples": 3600,
+  "examples_per_class": {
+    "negative": 1200,
+    "neutral": 1200,
+    "positive": 1200
+  },
+  "split_counts": {
+    "train": 2520,
+    "test": 540,
+    "validation": 540
+  },
+  "split_class_counts": {
+    "test": {
+      "negative": 180,
+      "neutral": 180,
+      "positive": 180
+    },
+    "train": {
+      "negative": 840,
+      "neutral": 840,
+      "positive": 840
+    },
+    "validation": {
+      "negative": 180,
+      "neutral": 180,
+      "positive": 180
+    }
+  },
+  "seed": 42,
+  "split_method": "stratified 70/15/15 train/validation/test"
+}

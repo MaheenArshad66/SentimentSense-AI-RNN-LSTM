@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentimentSense AI — SimpleRNN vs LSTM</title>
+  <meta name="description" content="Comparative three-class sentiment analysis using trained SimpleRNN and LSTM models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SentimentSense AI home">
+      <span class="brand-mark">S</span>
+      <span>SentimentSense <strong>AI</strong></span>
+    </a>
+    <nav>
+      <a href="#analyzer">Analyzer</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#charts">Charts</a>
+      <a href="#project">Project</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Deep Learning · Sequence Classification</p>
+      <h1>SimpleRNN vs LSTM,<br><span>same data. Real predictions.</span></h1>
+      <p class="hero-copy">Enter an English sentence and compare how two models trained from scratch classify it as negative, neutral or positive. Both predictions come from the saved trained weights through a live inference API.</p>
+      <div class="hero-stats" aria-label="Project highlights">
+        <div><strong>3,600</strong><span>balanced sentences</span></div>
+        <div><strong>3</strong><span>sentiment classes</span></div>
+        <div><strong>70/15/15</strong><span>stratified split</span></div>
+        <div><strong>2</strong><span>trained models</span></div>
+      </div>
+    </section>
+
+    <section id="analyzer" class="panel analyzer">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Live analyzer</p>
+          <h2>Test both models</h2>
+        </div>
+        <span id="api-status" class="status">Checking API…</span>
+      </div>
+
+      <label for="sentence">English sentence</label>
+      <textarea id="sentence" rows="4" maxlength="1000" placeholder="Example: I loved this movie, the acting was fantastic and the story kept me interested."></textarea>
+      <div class="examples" aria-label="Example sentences">
+        <button type="button" class="chip" data-example="I loved this movie, the acting was fantastic and the story kept me interested.">Positive example</button>
+        <button type="button" class="chip" data-example="The service was slow, the staff were rude, and I will never come back.">Negative example</button>
+        <button type="button" class="chip" data-example="The meeting is scheduled for Tuesday at ten in the morning.">Neutral example</button>
+      </div>
+
+      <div class="actions">
+        <button id="predict-both" class="primary" type="button">Compare both models</button>
+        <button id="predict-rnn" type="button">SimpleRNN only</button>
+        <button id="predict-lstm" type="button">LSTM only</button>
+        <button id="reset" class="ghost" type="button">Reset</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <div class="results">
+        <article class="result-card" id="card-simple_rnn">
+          <div class="result-head"><span>Model A</span><h3>SimpleRNN</h3></div>
+          <p class="sentiment neutral">Waiting for input</p>
+          <p class="confidence">Confidence will appear here.</p>
+          <div class="bars"></div>
+        </article>
+        <article class="result-card featured" id="card-lstm">
+          <div class="result-head"><span>Model B</span><h3>LSTM</h3></div>
+          <p class="sentiment neutral">Waiting for input</p>
+          <p class="confidence">Confidence will appear here.</p>
+          <div class="bars"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparison" class="panel">
+      <p class="eyebrow">Held-out test set</p>
+      <h2>Model comparison</h2>
+      <p class="muted">Both models were evaluated once on the same untouched 540-sentence test set. Values below are loaded from the generated evaluation results file.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>SimpleRNN</th><th>LSTM</th></tr></thead>
+          <tbody id="metrics-body"><tr><td colspan="3">Loading measured results…</td></tr></tbody>
+        </table>
+      </div>
+      <img class="chart" src="assets/model_comparison.png" alt="Bar chart comparing SimpleRNN and LSTM test metrics" />
+    </section>
+
+    <section id="charts" class="panel">
+      <p class="eyebrow">Training evidence</p>
+      <h2>Confusion matrices and learning curves</h2>
+      <div class="chart-grid">
+        <figure><img src="assets/simple_rnn_confusion_matrix.png" alt="SimpleRNN confusion matrix"><figcaption>SimpleRNN confusion matrix</figcaption></figure>
+        <figure><img src="assets/lstm_confusion_matrix.png" alt="LSTM confusion matrix"><figcaption>LSTM confusion matrix</figcaption></figure>
+        <figure><img src="assets/simple_rnn_accuracy_curves.png" alt="SimpleRNN accuracy curves"><figcaption>SimpleRNN accuracy curves</figcaption></figure>
+        <figure><img src="assets/lstm_accuracy_curves.png" alt="LSTM accuracy curves"><figcaption>LSTM accuracy curves</figcaption></figure>
+        <figure><img src="assets/simple_rnn_loss_curves.png" alt="SimpleRNN loss curves"><figcaption>SimpleRNN loss curves</figcaption></figure>
+        <figure><img src="assets/lstm_loss_curves.png" alt="LSTM loss curves"><figcaption>LSTM loss curves</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="project" class="panel project-grid">
+      <div>
+        <p class="eyebrow">About the project</p>
+        <h2>Built for a fair comparison</h2>
+        <p>SentimentSense AI uses a balanced TweetEval sentiment subset with 1,200 negative, 1,200 neutral and 1,200 positive English sentences. The tokenizer was fitted on training text only, and both models share the same vocabulary, splits, embedding size, recurrent width, dropout and early-stopping rule.</p>
+      </div>
+      <div class="architecture">
+        <div><span>Model A</span><strong>Embedding → SimpleRNN → Dropout → Dense → Softmax</strong></div>
+        <div><span>Model B</span><strong>Embedding → LSTM → Dropout → Dense → Softmax</strong></div>
+        <div><span>Dataset</span><strong>TweetEval sentiment · SemEval-2017 Task 4 · CC BY 3.0</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>SentimentSense AI · Comparative Sentiment Analysis Using SimpleRNN and LSTM</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "vocabulary_size": 4000,
+  "max_vocab_size": 4000,
+  "max_sequence_length": 35,
+  "embedding_dim": 48,
+  "recurrent_units": 48,
+  "dropout_rate": 0.4,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "learning_rate": 0.0008,
+  "early_stopping": "val_accuracy, patience=5, restore best weights",
+  "optimiser": "Adam",
+  "loss": "sparse_categorical_crossentropy",
+  "tokenizer_fitted_on": "training split only",
+  "models": {
+    "simple_rnn": {
+      "model": "simple_rnn",
+      "parameters": 196755,
+      "epochs_trained": 11,
+      "best_validation_loss": 1.0518412590026855,
+      "best_validation_accuracy": 0.46481481194496155,
+      "checkpoint": "simple_rnn_best.keras",
+      "complete_model": "simple_rnn.keras",
+      "weights": "simple_rnn.weights.h5"
+    },
+    "lstm": {
+      "model": "lstm",
+      "parameters": 210579,
+      "epochs_trained": 12,
+      "best_validation_loss": 0.997726321220398,
+      "best_validation_accuracy": 0.5592592358589172,
+      "checkpoint": "lstm_best.keras",
+      "complete_model": "lstm.keras",
+      "weights": "lstm.weights.h5"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"description":"SentimentSense AI frontend and serverless inference API","engines":{"node":">=18"},"name":"sentimentsense-ai-web","private":true,"scripts":{"test":"node scripts/test_inference.js"},"version":"1.0.0"}
